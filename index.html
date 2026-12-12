@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PARK 'N' BUY helps expats and foreign residents explore vehicle options and arrange car viewings in the Philippines.">
+  <title>PARK 'N' BUY | Car Buying Assistance in the Philippines</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #173f35;
+      --green-light: #245849;
+      --cream: #f6f5f0;
+      --white: #ffffff;
+      --dark: #202722;
+      --muted: #68716c;
+      --border: #e5e8e3;
+      --gold: #d5b779;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #b28d4d;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--green-light);
+    }
+
+    .nav-cta {
+      background: var(--green);
+      color: white;
+      padding: 11px 19px;
+      border-radius: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-light);
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(13, 39, 32, .94), rgba(13, 39, 32, .68)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 105px 0 110px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(38px, 5.5vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 610px;
+      color: rgba(255,255,255,.85);
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 23px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .button-gold {
+      background: var(--gold);
+      color: #20251f;
+    }
+
+    .button-gold:hover {
+      background: #e4c991;
+      transform: translateY(-2px);
+    }
+
+    .button-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .button-green:hover {
+      background: var(--green-light);
+    }
+
+    /* EXPAT SECTION */
+
+    .expat-section {
+      padding: 82px 0;
+      background: var(--cream);
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      color: #9b7941;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: white;
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 8px;
+      background: #edf2ee;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      margin-bottom: 17px;
+    }
+
+    .feature h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .expat-note {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* VEHICLES */
+
+    .vehicles-section {
+      padding: 85px 0;
+    }
+
+    .vehicles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .vehicle-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+      transition: .2s ease;
+    }
+
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.07);
+    }
+
+    .vehicle-image {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      display: block;
+      background: #e8e8e8;
+    }
+
+    .vehicle-info {
+      padding: 23px;
+    }
+
+    .vehicle-category {
+      color: #9b7941;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      margin-bottom: 7px;
+    }
+
+    .vehicle-info h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .vehicle-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .vehicle-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .small-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .small-link:hover {
+      text-decoration: underline;
+    }
+
+    .inventory-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    /* HOW IT WORKS */
+
+    .process-section {
+      background: var(--cream);
+      padding: 80px 0;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .process-step {
+      padding: 20px;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 17px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+    }
+
+    .process-step h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      padding: 85px 0;
+      background: var(--green);
+      color: white;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(29px, 4vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    .contact-section p {
+      max-width: 620px;
+      margin: 0 auto 27px;
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #142d26;
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 27px 15px;
+      font-size: 12px;
+    }
+
+    footer .footer-brand {
+      color: white;
+      font-weight: 800;
+      margin-bottom: 5px;
+      letter-spacing: .3px;
+    }
+
+    footer p + p {
+      margin-top: 4px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+      .navbar {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      nav {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 10px 13px;
+      }
+
+      .hero {
+        padding: 78px 0 85px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .expat-section,
+      .vehicles-section,
+      .process-section,
+      .contact-section {
+        padding: 65px 0;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .vehicles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vehicle-image {
+        height: 230px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 950px) {
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">PARK <span>'N'</span> BUY</a>
+
+      <nav>
+        <a href="#vehicles">Vehicles</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#expats">For Expats</a>
+        <a class="nav-cta" href="https://wa.me/639176374581" target="_blank" rel="noopener noreferrer">
+          WhatsApp Us
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Independent Car-Buying Assistance</div>
+
+        <h1>Buying a car in the Philippines as an expat? We make it easier.</h1>
+
+        <p>
+          Explore vehicle options, arrange viewings and communicate with the dealer
+          with assistance from PARK 'N' BUY. A simpler way to approach your next
+          vehicle purchase in the Philippines.
+        </p>
+
+        <a href="#vehicles" class="button button-gold">
+          Explore Vehicles
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPAT SECTION -->
+  <section class="expat-section" id="expats">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">A Simpler Car-Buying Experience</div>
+
+        <h2>Built for Expats Living in the Philippines</h2>
+
+        <p>
+          Finding and purchasing a vehicle in a new country can be challenging.
+          PARK 'N' BUY helps foreign residents explore their options, communicate
+          with the dealer and understand the usual steps involved.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <div class="feature">
+          <div class="feature-icon">🚘</div>
+          <h3>Vehicle Sourcing Assistance</h3>
+          <p>
+            Get help exploring vehicle options that suit your budget,
+            lifestyle and personal preferences.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">💬</div>
+          <h3>Dealer Communication</h3>
+          <p>
+            Assistance with enquiries and communication between you
+            and the dealer.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">📅</div>
+          <h3>Viewing Arrangements</h3>
+          <p>
+            Get help coordinating vehicle viewings and inspection
+            appointments.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">📋</div>
+          <h3>Purchase Process Guidance</h3>
+          <p>
+            General guidance on the usual documents and steps to ask
+            about when purchasing a vehicle.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🌐</div>
+          <h3>Language Assistance</h3>
+          <p>
+            English and Tagalog communication, with Cantonese assistance
+            where available.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🇵🇭</div>
+          <h3>Nationwide Enquiries</h3>
+          <p>
+            Enquiries are welcome from expats and international residents
+            across the Philippines. Delivery arrangements are subject
+            to confirmation.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="expat-note">
+        Looking for a car in the Philippines? Let's make the process easier.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VEHICLES -->
+  <section class="vehicles-section" id="vehicles">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Explore Your Options</div>
+        <h2>Vehicles Worth Considering</h2>
+        <p>
+          Browse a selection of vehicle types and models to get an idea
+          of what may suit your needs.
+        </p>
+      </div>
+
+      <div class="vehicles-grid">
+
+        <!-- VEHICLE 1 -->
+        <article class="vehicle-card">
+          <img
+            class="vehicle-image"
+            src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85"
+            alt="SUV vehicle representative image"
+            loading="lazy"
+          >
+
+          <div class="vehicle-info">
+            <div class="vehicle-category">Family SUV</div>
+            <h3>Toyota Fortuner</h3>
+            <p class="vehicle-description">
+              A practical SUV option for families, longer journeys and
+              everyday driving.
+            </p>
+
+            <div class="vehicle-bottom">
+              <span class="price">Price upon enquiry</span>
+              <a class="small-link" href="https://wa.me/639176374581?text=Hello%20PARK%20'N'%20BUY%2C%20I%20am%20interested%20in%20the%20Toyota%20Fortuner." target="_blank" rel="noopener noreferrer">
+                Enquire →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- VEHICLE 2 -->
+        <article class="vehicle-card">
+          <img
+            class="vehicle-image"
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85"
+            alt="Sports car representative image"
+            loading="lazy"
+          >
+
+          <div class="vehicle-info">
+            <div class="vehicle-category">Sports Car</div>
+            <h3>Porsche 718 Cayman</h3>
+            <p class="vehicle-description">
+              A premium sports car option for drivers looking for
+              performance and an engaging driving experience.
+            </p>
+
+            <div class="vehicle-bottom">
+              <span class="price">Price upon enquiry</span>
+              <a class="small-link" href="https://wa.me/639176374581?text=Hello%20PARK%20'N'%20BUY%2C%20I%20am%20interested%20in%20the%20Porsche%20718%20Cayman." target="_blank" rel="noopener noreferrer">
+                Enquire →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- VEHICLE 3 -->
+        <article class="vehicle-card">
+          <img
+            class="vehicle-image"
+            src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85"
+            alt="Luxury SUV representative image"
+            loading="lazy"
+          >
+
+          <div class="vehicle-info">
+            <div class="vehicle-category">European Luxury SUV</div>
+            <h3>BMW X5</h3>
+            <p class="vehicle-description">
+              A luxury SUV option combining comfort, space and
+              premium features.
+            </p>
+
+            <div class="vehicle-bottom">
+              <span class="price">Price upon enquiry</span>
+              <a class="small-link" href="https://wa.me/639176374581?text=Hello%20PARK%20'N'%20BUY%2C%20I%20am%20interested%20in%20the%20BMW%20X5." target="_blank" rel="noopener noreferrer">
+                Enquire →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- VEHICLE 4 -->
+        <article class="vehicle-card">
+          <img
+            class="vehicle-image"
+            src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85"
+            alt="Sedan vehicle representative image"
+            loading="lazy"
+          >
+
+          <div class="vehicle-info">
+            <div class="vehicle-category">Practical Sedan</div>
+            <h3>Toyota Vios</h3>
+            <p class="vehicle-description">
+              A practical sedan choice for city driving, commuting
+              and everyday transportation.
+            </p>
+
+            <div class="vehicle-bottom">
+              <span class="price">Price upon enquiry</span>
+              <a class="small-link" href="https://wa.me/639176374581?text=Hello%20PARK%20'N'%20BUY%2C%20I%20am%20interested%20in%20the%20Toyota%20Vios." target="_blank" rel="noopener noreferrer">
+                Enquire →
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="inventory-note">
+        These are sample vehicle showcases for illustration only.
+        Images are representative and may not depict the exact vehicle.
+        Availability, model year, specifications and pricing must be
+        confirmed with the dealer.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="process-section" id="how-it-works">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Simple and Straightforward</div>
+        <h2>How It Works</h2>
+        <p>
+          A straightforward way to begin exploring your next vehicle.
+        </p>
+      </div>
+
+      <div class="process-grid">
+
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h3>Tell Us What You Need</h3>
+          <p>
+            Send us your preferred vehicle, budget and requirements
+            through WhatsApp.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h3>Explore Your Options</h3>
+          <p>
+            We help coordinate enquiries and viewing arrangements
+            with the dealer.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h3>Move Forward with Confidence</h3>
+          <p>
+            Review the vehicle and discuss the purchase directly
+            with the dealer before making your decision.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="eyebrow">Let's Talk</div>
+
+      <h2>Looking for Your Next Car?</h2>
+
+      <p>
+        Whether you're an expat settling in the Philippines or a resident
+        looking for another vehicle, get in touch and tell us what you're
+        looking for.
+      </p>
+
+      <a
+        class="button button-gold"
+        href="https://wa.me/639176374581"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Chat with Us on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">PARK 'N' BUY</div>
+    <p>© 2027 PARK 'N' BUY</p>
+    <p>Copyright. Designed by RP 8.</p>
+    <p style="margin-top: 12px;">
+      Independent car-buying assistance. Vehicle availability,
+      pricing and purchase terms are subject to dealer confirmation.
+    </p>
+  </footer>
+
+</body>
+</html>
